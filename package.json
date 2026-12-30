@@ -2,7 +2,7 @@
   "name": "corporate-finance-quiz",
   "version": "1.0.0",
   "private": true,
-  "description": "公司金融九章交互式选择题题库（共 852 题，测验每次随机 30 题）",
+  "description": "公司金融九章交互式选择题题库（852 题，含单章、后三章与全章综合测验）",
   "scripts": {
     "dev": "node server.js"
   }
