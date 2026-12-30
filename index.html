@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="公司金融 Ch05/Ch06/Ch09/Ch10/Ch14/Ch15 交互式选择题题库，每章 90 题，每次测验随机抽 30 题，附解析、错题复习与成绩统计。">
-  <title>公司金融学习室 · 六章交互题库</title>
+  <meta name="description" content="公司金融 Ch05/Ch06/Ch09/Ch10/Ch14/Ch15/Ch16/Ch17/Ch18 交互式选择题题库，共 852 题，每次测验随机抽 30 题，附解析、错题复习与成绩统计。">
+  <title>公司金融学习室 · 九章交互题库</title>
   <style>
 :root {
   --ink: #182034;
@@ -46,6 +46,7 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
   inset: 0 auto 0 0;
   z-index: 30;
   width: 248px;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   padding: 28px 18px 20px;
@@ -386,8 +387,8 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
         <div class="hero">
           <div class="hero-copy">
             <div class="eyebrow"><span></span> PRINCIPLES OF CORPORATE FINANCE · BREALEY 12E</div>
-            <h1>把资本预算学明白，<br><em>一题一题。</em></h1>
-            <p>覆盖 Ch05 净现值与其他投资准则、Ch06 运用 NPV 法则做投资决策、Ch09 风险与资本成本、Ch10 项目分析、Ch14 公司融资概览、Ch15 公司如何发行证券。每章 90 题题库，练习模式逐题精练，测验模式随机抽取 30 题模拟考试，答题后立即查看解析。</p>
+            <h1>把公司金融学明白，<br><em>一题一题。</em></h1>
+            <p>覆盖 Ch05、Ch06、Ch09、Ch10、Ch14、Ch15、Ch16、Ch17、Ch18，共 852 道单项选择题。练习模式逐题精练，测验模式每次随机抽取 30 题，答题后立即查看中文解析；第 10、14、15 章另有三章综合测验。</p>
             <div class="hero-actions">
               <button class="primary-button" id="startButton" type="button">开始 Chapter 5 <span>→</span></button>
               <button class="secondary-button" id="continueButton" type="button">继续上次练习</button>
@@ -405,14 +406,14 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
         <div class="stats-grid" id="overallStats"></div>
 
         <div class="section-heading">
-          <div><span class="section-kicker">YOUR COURSE</span><h2>六章题库</h2></div>
-          <span class="section-caption">每章 90 题 · 每次测验随机 30 题 · 共 540 题</span>
+          <div><span class="section-kicker">YOUR COURSE</span><h2>九章题库</h2></div>
+          <span class="section-caption">九章 852 题 · 每次测验随机 30 题</span>
         </div>
         <div class="chapter-grid" id="chapterCards"></div>
 
         <div class="method-note">
           <div class="method-icon">◎</div>
-          <div><strong>如何使用本题库？</strong><p>练习模式覆盖每章全部 90 题，含概念辨析、计算应用与情境分析三类，答错立即看解析；测验模式从题库随机抽取 30 题，交卷前可修改答案，交卷后出分并逐题回顾；另有三章综合测验（Ch10、Ch14、Ch15 各随机 10 题，共 30 题）。所有题目条件自足，无需翻阅教材即可作答。题目来源：BMA 12e 课件与教材课后题（未收录 Challenge 难度题）。所有题均为单项选择题。</p></div>
+          <div><strong>如何使用本题库？</strong><p>练习模式覆盖每章完整题库，含概念辨析、计算应用与情境分析三类，答错立即看解析；测验模式从题库随机抽取 30 题，交卷前可修改答案，交卷后出分并逐题回顾；另有三章综合测验（Ch10、Ch14、Ch15 各随机 10 题，共 30 题）。所有题目条件自足，无需翻阅教材即可作答。题目来源：BMA 12e 课件与教材课后题（未收录 Challenge 难度题）。所有题均为单项选择题。</p></div>
         </div>
       </section>
 
@@ -483,7 +484,7 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
           <div>
             <div class="eyebrow compact" id="testEyebrow"></div>
             <h1 id="testTitle"></h1>
-            <p id="testDescription">从本章 90 题题库中随机抽取 30 题。交卷前可反复修改答案；交卷后显示成绩与逐题解析。</p>
+            <p id="testDescription">从本章完整题库中随机抽取 30 题。交卷前可反复修改答案；交卷后显示成绩与逐题解析。</p>
           </div>
           <div class="quiz-heading-actions">
             <button class="secondary-button" id="quitTestButton" type="button">← 返回练习</button>
@@ -547,6 +548,9 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
   <script src="data-ch10.js"></script>
   <script src="data-ch14.js"></script>
   <script src="data-ch15.js"></script>
+  <script src="data-ch16.js"></script>
+  <script src="data-ch17.js"></script>
+  <script src="data-ch18.js"></script>
   <script>
 (() => {
   "use strict";
@@ -591,6 +595,24 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
       englishTitle: "How Corporations Issue Securities",
       description: "重点训练风险投资、IPO 与承销安排、抑价成本、增发与储架注册、配股除权价与权利价值、私募与 Rule 144A。",
       color: "#8a6d1f", raw: window.QUIZ_CH15
+    },
+    {
+      id: "ch16", chapter: "Chapter 16", title: "股利政策",
+      englishTitle: "Payout Policy",
+      description: "重点训练现金股利与股票回购、股利日期、股利平滑与信息含量、MM 股利无关论、客户效应、税收与总支付估值。",
+      color: "#9b5dbb", raw: window.QUIZ_CH16
+    },
+    {
+      id: "ch17", chapter: "Chapter 17", title: "债务政策与资本结构",
+      englishTitle: "Does Debt Policy Matter?",
+      description: "重点训练 MM 第一与第二定理、自制杠杆、财务风险、EPS 陷阱、股权与资产资本成本，以及无税和税后 WACC。",
+      color: "#3972a8", raw: window.QUIZ_CH17
+    },
+    {
+      id: "ch18", chapter: "Chapter 18", title: "公司应借多少债",
+      englishTitle: "How Much Should a Corporation Borrow?",
+      description: "重点训练利息税盾及其现值、个人税与相对税收优势、财务困境成本、股东债权人冲突、融资优序与财务宽松。",
+      color: "#b25f45", raw: window.QUIZ_CH18
     }
   ];
 
@@ -753,7 +775,7 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
   }
 
   function renderChapterNav() {
-    const icons = { ch05: "∑", ch06: "↗", ch09: "⌁", ch10: "◈", ch14: "⚖", ch15: "✦" };
+    const icons = { ch05: "∑", ch06: "↗", ch09: "⌁", ch10: "◈", ch14: "⚖", ch15: "✦", ch16: "◒", ch17: "⇄", ch18: "◆" };
     els.chapterNav.innerHTML = chapters.map(chapter => {
       const stats = chapterStats(chapter);
       return `<button class="nav-item ${state.view !== "home" && state.currentChapter === chapter.id ? "active" : ""}" data-chapter="${chapter.id}" type="button">
@@ -791,12 +813,12 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
       const h = state.history[chapter.id] || { attempts: 0, best: null };
       const bestLine = h.attempts ? `已测 ${h.attempts} 次 · 最好成绩 ${h.best} 分` : "还没有测验记录";
       return `<article class="chapter-card" style="--chapter-color:${chapter.color};--chapter-soft:${softColor(chapter.color)}">
-        <div class="chapter-number"><span>${chapter.chapter.toUpperCase()}</span><small>90 QUESTIONS</small></div>
+        <div class="chapter-number"><span>${chapter.chapter.toUpperCase()}</span><small>${stats.total} QUESTIONS</small></div>
         <div><h3>${chapter.title}</h3><p class="chapter-english">${chapter.englishTitle}</p></div>
         <p class="chapter-description">${chapter.description}</p>
         <div><div class="distribution">${distribution}</div><div class="distribution-legend">${legend}</div></div>
         <div class="chapter-card-footer">
-          <span>已练 ${stats.answered}/90 · 答对 ${stats.correct}</span>
+          <span>已练 ${stats.answered}/${stats.total} · 答对 ${stats.correct}</span>
           <button class="card-start" data-start="${chapter.id}" type="button">${stats.answered ? "继续练习" : "开始练习"} →</button>
           <button class="card-test" data-test="${chapter.id}" type="button">▶ 30 题测验</button>
           <span class="test-best">${bestLine}</span>
@@ -918,7 +940,7 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
   function getTest(chapter) { return state.tests[chapter.id]; }
 
   function startTest(chapterId) {
-    const chapter = chapters.find(c => c.id === chapterId);
+    const chapter = chapterId === COMBO_ID ? comboChapter : chapters.find(c => c.id === chapterId);
     const existing = state.tests[chapterId];
     if (existing && !existing.submitted) {
       if (!window.confirm(`${chapter.chapter} 有一套未交卷的测验，要继续吗？\n「确定」继续作答，「取消」重新抽 30 题。`)) {
@@ -963,7 +985,7 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
     els.testView.style.setProperty("--chapter-soft", softColor(chapter.color));
     $("testDescription").textContent = chapter.id === COMBO_ID
       ? "从 Ch10、Ch14、Ch15 三章题库各随机抽取 10 题，共 30 题。交卷前可反复修改答案；交卷后显示成绩与逐题解析。"
-      : "从本章 90 题题库中随机抽取 30 题。交卷前可反复修改答案；交卷后显示成绩与逐题解析。";
+      : `从本章 ${chapter.questions.length} 题题库中随机抽取 30 题。交卷前可反复修改答案；交卷后显示成绩与逐题解析。`;
     $("quitTestButton").textContent = chapter.id === COMBO_ID ? "← 返回首页" : "← 返回练习";
     els.testEyebrow.textContent = chapter.id === COMBO_ID
       ? "CHAPTER 10 · 14 · 15 · 综合测验模式"
@@ -976,7 +998,7 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
       ? `✓ 本套测验已交卷，得分 ${test.score} 分（答对 ${stats.correct} / ${stats.total}）。现在可以逐题查看解析。`
       : chapter.id === COMBO_ID
         ? `测验进行中：共 ${stats.total} 题，由 Ch10、Ch14、Ch15 各随机抽取 10 题组成；交卷前可随时修改答案。`
-        : `测验进行中：共 ${stats.total} 题，交卷前可随时修改答案；题目从本章 90 题题库随机抽取。`;
+        : `测验进行中：共 ${stats.total} 题，交卷前可随时修改答案；题目从本章 ${chapter.questions.length} 题题库随机抽取。`;
     els.testProgressStats.innerHTML = `<div><strong>${stats.answered}</strong><span>/ ${stats.total} 已答</span></div>${test.submitted ? `<div><strong>${stats.correct}</strong><span>答对</span></div><div><strong>${stats.wrong}</strong><span>答错</span></div><div class="accuracy"><strong>${test.score}</strong><span>得分</span></div>` : `<div class="accuracy"><strong>${stats.total - stats.answered}</strong><span>待作答</span></div>`}`;
     els.testProgressFill.style.width = `${stats.answered / stats.total * 100}%`;
 
@@ -1087,7 +1109,7 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
     const chapter = currentChapter();
     const crumb = view === "home" ? "学习总览" : view === "test" ? `${chapter.chapter} · 30 题测验` : `${chapter.chapter} · ${chapter.title}`;
     els.breadcrumb.innerHTML = `<span>公司金融</span><b>/</b><strong>${crumb}</strong>`;
-    document.title = view === "home" ? "公司金融学习室 · 六章交互题库" : `${chapter.chapter} ${chapter.title} · 公司金融学习室`;
+    document.title = view === "home" ? "公司金融学习室 · 九章交互题库" : `${chapter.chapter} ${chapter.title} · 公司金融学习室`;
     renderChapterNav();
     if (view === "home") renderHome();
     else if (view === "practice") renderQuiz();
@@ -1177,7 +1199,7 @@ button:focus-visible { outline: 3px solid rgba(109, 93, 252, .28); outline-offse
   }
 
   function resetAll() {
-    if (!window.confirm("确定清空六章的全部作答、收藏、测验与题序记录吗？此操作无法撤销。")) return;
+    if (!window.confirm("确定清空九章的全部作答、收藏、测验与题序记录吗？此操作无法撤销。")) return;
     state = freshState();
     save(); render(); showToast("全部学习记录已清空");
   }
